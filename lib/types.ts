@@ -1,0 +1,11 @@
+export type Score=1|2|3|4|5|'暂时无法判断'|'';
+export type Status='已完成'|'待完善';
+export type Settings={appName:string;productName:string;testDescription:string;packageImage:string;logoImage:string;packageImageNote:string;logoImageNote:string;groups:string[];ages:string[];aiEnabled:boolean};
+export type Interview={id:string;code:string;time:string;group:string;gender:string;age:string;name?:string;status:Status;package:{score:Score;impression:string;positive:string;negative:string;keywords:string[];quote:string;observer:string};logo:{score:Score;impression:string;positive:string;negative:string;keywords:string[];quote:string;observer:string};suggestion:{text:string;target:string;category:string;aiCategory?:string;topic?:string};notes:string;ai?:any;createdAt:string;updatedAt:string};
+export const defaultGroups=['品牌组','研究组','媒介组','行销组','私域组','雇主品牌组'];
+export const defaultAges=['25岁及以下','26—30岁','31—35岁','36—40岁','41岁及以上','不便透露'];
+export const genders=['男','女','其他','不便透露'];
+export const targets=['新包装','新Logo','包装与Logo的组合关系','其他'];
+export const categories=['Logo大小或位置','Logo造型','Logo字体','Logo颜色','产品名称','包装字体','包装颜色','图形或插画','信息层级','版式布局','产品卖点','品牌识别','品质感','年轻感','货架识别','包装与Logo适配关系','与原有品牌资产的传承关系','其他'];
+export const defaultSettings:Settings={appName:'包装快访助手',productName:'新包装与新Logo快访',testDescription:'用于品牌管理部内部5分钟面对面快速访谈，记录新包装和新Logo的原始反馈。',packageImage:'',logoImage:'',packageImageNote:'点击上传或替换新包装图片',logoImageNote:'点击上传或替换新Logo图片',groups:defaultGroups,ages:defaultAges,aiEnabled:true};
+export const emptyInterview=(code:string):Interview=>({id:crypto.randomUUID(),code,time:new Date().toISOString().slice(0,16),group:defaultGroups[0],gender:'不便透露',age:defaultAges[1],name:'',status:'已完成',package:{score:'',impression:'',positive:'',negative:'',keywords:[],quote:'',observer:''},logo:{score:'',impression:'',positive:'',negative:'',keywords:[],quote:'',observer:''},suggestion:{text:'',target:'新包装',category:''},notes:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
